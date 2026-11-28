@@ -3,6 +3,8 @@ import dotenv from "dotenv"
 
 dotenv.config();
 
+pg.types.setTypeParser(1082, (value) => value);
+
 const { Pool } = pg;
 
 const pool = new Pool({
