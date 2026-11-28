@@ -6,6 +6,7 @@ CREATE TABLE users (
     password_hash TEXT NOT NULL,
     role VARCHAR(20) NOT NULL DEFAULT 'patient',
     assigned_doctor_id BIGINT REFERENCES users(user_id) ON DELETE SET NULL,
+    refresh_token_hash TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
     CONSTRAINT valid_user_role
