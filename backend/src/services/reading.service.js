@@ -24,6 +24,8 @@ const getTodayIST = () => {
 };
 
 const validateReadingData = ({ readingDate, timeSlot, glucoseValue }) => { 
+
+    console.log("Validating Reading Data:", { readingDate, timeSlot, glucoseValue });
     if (!readingDate || !timeSlot || glucoseValue === undefined || glucoseValue === null) {
         throw new AppError("Reading date, time slot and glucose value are required.", 400);
     }
@@ -111,7 +113,7 @@ export const editReading = async (readingId, userId, updates) => {
 };
 
 export const removeReading = async (readingId, userId) => { 
-    validateReadingId(readingId); // URL ID validate करता है
+    validateReadingId(readingId);
 
     const deletedReading = await deleteReadingFromDB(readingId, userId); 
 
